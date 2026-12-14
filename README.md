@@ -102,8 +102,12 @@ runs on a Python 3.10+ install with nothing else on the machine. Useful on an in
 box where `pip install` is having a day. Once the first tag is published the same thing
 is `pipx install firmprint`.
 
+> **Not on PyPI yet.** The commands below install the `v1` tag straight from
+> git; the name on PyPI is reserved but nothing is published there. `pip
+> install firmprint` would 404 today.
+
 ```bash
-pip install "firmprint[capstone]"     # adds real Thumb-2 decoding: register names,
+pip install "firmprint[capstone] @ git+https://github.com/xuange-hu/firmprint@v1"  # adds real Thumb-2 decoding: register names,
                                       # read/write direction, function-level evidence
 ```
 
