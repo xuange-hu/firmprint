@@ -158,8 +158,11 @@ def load_elf(raw: bytes, path: str) -> Image:
         if o + (32 if is64 else 24) > len(raw):
             break
         if is64:
+            # Elf64_Phdr: type(4) flags(4) offset(8) vaddr(8) paddr(8) filesz(8)
+            # memsz(8) -- seven fields.  "IIQQQQ" decodes only six, so the
+            # seven-name assignment below raised ValueError for every ELF64.
             p_type, p_flags, p_offset, p_vaddr, _, p_filesz, p_memsz = struct.unpack_from(
-                p + "IIQQQQ", raw, o)[0:7]
+                p + "IIQQQQQ", raw, o)[:7]
         else:
             p_type, p_offset, p_vaddr, _, p_filesz, p_memsz, p_flags = struct.unpack_from(
                 p + "IIIIIII", raw, o)[:7]
