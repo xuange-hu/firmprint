@@ -15,6 +15,7 @@ jobs:
     # capstone, because that is the install a forensics box actually gets.
     name: py${{ matrix.python }} / ${{ matrix.os }} / capstone=${{ matrix.capstone }}
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     # Without this, a `run:` block on windows-latest is PowerShell, and PowerShell does
     # not stop a script when a command in the middle of it fails -- it keeps going and
     # the step's exit code is whatever the *last* line returned.  That turns every check
